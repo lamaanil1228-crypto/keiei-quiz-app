@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#4f46e5">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="経営戦略クイズ">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <title>経営戦略論Ⅰ 中間試験② 対策クイズ (全51問)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .option-btn {
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) {
+      border-color: #4f46e5;
+      background-color: #eef2ff;
+      transform: translateY(-1px);
+    }
+    .tab-btn.active {
+      background-color: #4f46e5;
+      color: #ffffff;
+      border-color: #4f46e5;
+    }
+    .progress-fill {
+      transition: width 0.3s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen">
+  <div class="max-w-3xl mx-auto px-4 py-6 sm:py-8">
+    <!-- Header -->
+    <header class="mb-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <span class="inline-block text-xs font-semibold tracking-wide uppercase text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-full mb-2">
+            経営戦略論Ⅰ 中間試験② 対策問題
+          </span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 leading-tight">
+            Interactive Quiz (全51問)
+          </h1>
+          <p class="text-sm text-slate-600 mt-1">
+            問1〜問4 ko sabai prashna • Keyboard <kbd class="px-1.5 py-0.5 text-xs bg-white border border-slate-300 rounded">1</kbd>–<kbd class="px-1.5 py-0.5 text-xs bg-white border border-slate-300 rounded">4</kbd> &amp; <kbd class="px-1.5 py-0.5 text-xs bg-white border border-slate-300 rounded">Enter</kbd> support
+          </p>
+        </div>
+
+        <!-- Mode Switcher & Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 shadow-sm">
+            <button id="modeCardBtn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md bg-indigo-600 text-white">
+              Card Mode
+            </button>
+            <button id="modeListBtn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md text-slate-600 hover:text-slate-900">
+              All List
+            </button>
+          </div>
+          <button id="shuffleBtn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 shadow-sm">
+            Shuffle: OFF
+          </button>
+          <button id="resetBtn" type="button" class="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-rose-200 bg-white text-rose-600 hover:bg-rose-50 shadow-sm">
+            Reset
+          </button>
+        </div>
+      </div>
+
+      <!-- Scoreboard -->
+      <div class="grid grid-cols-3 gap-3 mt-5">
+        <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Answered</div>
+          <div class="text-lg sm:text-xl font-bold text-slate-900 mt-0.5">
+            <span id="statAnswered">0</span><span class="text-slate-400 text-sm font-medium"> / <span id="statTotal">51</span></span>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Correct</div>
+          <div class="text-lg sm:text-xl font-bold text-emerald-600 mt-0.5">
+            <span id="statCorrect">0</span>
+            <span id="statAccuracy" class="text-xs font-semibold text-slate-500 ml-1">0%</span>
+          </div>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl p-3 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">Wrong</div>
+          <div class="text-lg sm:text-xl font-bold text-rose-600 mt-0.5" id="statWrong">0</div>
+        </div>
+      </div>
+
+      <!-- Progress Bar -->
+      <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden mt-3">
+        <div id="progressBar" class="progress-fill h-full bg-indigo-600 rounded-full" style="width: 0%"></div>
+      </div>
+
+      <!-- Section Filter Tabs -->
+      <div class="flex flex-wrap gap-2 mt-4" id="filterTabs">
+        <button type="button" data-filter="all" class="tab-btn active px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white text-slate-700">
+          All (51)
+        </button>
+        <button type="button" data-filter="q1" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white text-slate-700">
+          問1 用語 (26)
+        </button>
+        <button type="button" data-filter="q2" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white text-slate-700">
+          問2 ○× (11)
+        </button>
+        <button type="button" data-filter="q3" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white text-slate-700">
+          問3 事例 (8)
+        </button>
+        <button type="button" data-filter="q4" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-slate-200 bg-white text-slate-700">
+          問4 VRIO・説明 (6)
+        </button>
+        <button type="button" data-filter="wrong" id="wrongTabBtn" class="tab-btn px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg border border-rose-200 bg-white text-rose-600">
+          Wrong Only (<span id="wrongTabCount">0</span>)
+        </button>
+      </div>
+    </header>
+
+    <!-- Card Mode Container -->
+    <main id="cardView">
+      <div id="questionCard" class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span id="cardBadge" class="inline-flex items-center text-xs font-semibold px-2.5 py-1 rounded-md bg-slate-100 text-slate-700">
+            問1 (1)
+          </span>
+          <span id="cardCounter" class="text-xs font-medium text-slate-500">1 / 51</span>
+        </div>
+
+        <h2 id="cardPrompt" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-5"></h2>
+
+        <div id="cardOptions" class="space-y-2.5"></div>
+
+        <!-- Feedback Box -->
+        <div id="cardFeedback" class="hidden mt-5 rounded-xl p-4 border text-sm leading-relaxed"></div>
+
+        <!-- Navigation -->
+        <div class="flex items-center justify-between gap-3 mt-6 pt-4 border-t border-slate-100">
+          <button id="prevBtn" type="button" class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed">
+            ← Prev
+          </button>
+          <button id="finishBtn" type="button" class="hidden px-4 py-2 text-sm font-semibold rounded-lg bg-emerald-600 text-white hover:bg-emerald-700">
+            See Results
+          </button>
+          <button id="nextBtn" type="button" class="px-4 py-2 text-sm font-semibold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-40 disabled:cursor-not-allowed">
+            Next →
+          </button>
+        </div>
+      </div>
+
+      <!-- Summary View (shown when user clicks See Results) -->
+      <div id="summaryCard" class="hidden bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm text-center">
+        <div id="summaryEmoji" class="text-4xl mb-2">🎉</div>
+        <h2 class="text-2xl font-bold text-slate-900">Quiz Complete!</h2>
+        <p id="summarySubtitle" class="text-slate-600 text-sm mt-1"></p>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-6">
+          <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+            <div class="text-xs text-slate-500">Score</div>
+            <div id="sumScore" class="text-xl font-bold text-indigo-700 mt-0.5">0%</div>
+          </div>
+          <div class="bg-emerald-50 rounded-xl p-3 border border-emerald-200">
+            <div class="text-xs text-emerald-700">Correct</div>
+            <div id="sumCorrect" class="text-xl font-bold text-emerald-700 mt-0.5">0</div>
+          </div>
+          <div class="bg-rose-50 rounded-xl p-3 border border-rose-200">
+            <div class="text-xs text-rose-700">Wrong</div>
+            <div id="sumWrong" class="text-xl font-bold text-rose-700 mt-0.5">0</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-3">
+          <button id="retryWrongBtn" type="button" class="px-5 py-2.5 text-sm font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700">
+            Practice Wrong Only
+          </button>
+          <button id="backToQuizBtn" type="button" class="px-5 py-2.5 text-sm font-semibold rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-50">
+            Back to Questions
+          </button>
+        </div>
+      </div>
+
+      <!-- Empty state (for Wrong Only when none wrong) -->
+      <div id="emptyState" class="hidden bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
+        <div class="text-3xl mb-2">✅</div>
+        <h3 class="text-lg font-bold text-slate-900">No wrong answers yet!</h3>
+        <p class="text-sm text-slate-600 mt-1">Ahaile samma kunai answer galat bhayeko chhaina. Practice garna arko tab choose garnus.</p>
+      </div>
+    </main>
+
+    <!-- List Mode Container -->
+    <section id="listView" class="hidden space-y-4"></section>
+
+    <!-- Confirm Reset Modal (in-page, no alert/confirm) -->
+    <div id="resetModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 px-4">
+      <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+        <h3 class="text-lg font-bold text-slate-900">Reset all progress?</h3>
+        <p class="text-sm text-slate-600 mt-2">Sabai 51 prashna ko selected answers ra score clear hunchha.</p>
+        <div class="flex justify-end gap-2 mt-5">
+          <button id="cancelResetBtn" type="button" class="px-4 py-2 text-sm font-medium rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50">
+            Cancel
+          </button>
+          <button id="confirmResetBtn" type="button" class="px-4 py-2 text-sm font-semibold rounded-lg bg-rose-600 text-white hover:bg-rose-700">
+            Reset
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // 問1 (1)-(26)
+      {
+        id: "q1-1", section: "q1", label: "問1 (1)",
+        prompt: "ポーターは、業界の中で有効な（　）を構築し、収益をもたらす確固とした地位を樹立することを競争戦略と呼んだ。",
+        options: ["1 魅力度", "2 参入障壁", "3 競争優位", "4 撤退障壁"],
+        answer: 2,
+        explanation: "正解: 3 競争優位。ポーターは、業界内で有効な「競争優位」を築き、収益をもたらす確固とした地位を確立することを競争戦略と定義しました。"
+      },
+      {
+        id: "q1-2", section: "q1", label: "問1 (2)",
+        prompt: "ポーターの3つの基本戦略は、コスト・リーダーシップ戦略、差別化戦略、（　）である。",
+        options: ["1 集中戦略", "2 全方位戦略", "3 同質化戦略", "4 模倣戦略"],
+        answer: 0,
+        explanation: "正解: 1 集中戦略。ポーターの基本戦略は①コスト・リーダーシップ、②差別化、③集中の3つです。"
+      },
+      {
+        id: "q1-3", section: "q1", label: "問1 (3)",
+        prompt: "5つの競争要因から業界の競争環境を分析する、ポーターが示した枠組みを（　）という。",
+        options: ["1 競争地位戦略", "2 ファイブ・フォース分析", "3 VRIO分析", "4 SWOT分析"],
+        answer: 1,
+        explanation: "正解: 2 ファイブ・フォース分析。業界内の競争、新規参入、代替品、買い手・供給業者の交渉力の5つを分析します。"
+      },
+      {
+        id: "q1-4", section: "q1", label: "問1 (4)",
+        prompt: "ファイブ・フォース分析は、業界の（　）（収益の得やすさ）を把握するために用いる。",
+        options: ["1 成長率", "2 市場シェア", "3 知名度", "4 魅力度"],
+        answer: 3,
+        explanation: "正解: 4 魅力度。5つの要因が弱いほど、その業界の利益率が高く「魅力度」が高いと判断します。"
+      },
+      {
+        id: "q1-5", section: "q1", label: "問1 (5)",
+        prompt: "価格競争を避けたくても、撤退をためらう原因があるために競争を続けてしまうことがある。この原因を（　）という。",
+        options: ["1 参入障壁", "2 代替品", "3 スイッチング・コスト", "4 撤退障壁"],
+        answer: 3,
+        explanation: "正解: 4 撤退障壁。撤退したくてもやめられない要因（埋没コストなど）のことです。"
+      },
+      {
+        id: "q1-6", section: "q1", label: "問1 (6)",
+        prompt: "他の事業に転用できない資産への投資で、撤退障壁の一つとなるものを（　）という。",
+        options: ["1 埋没コスト", "2 取引コスト", "3 スイッチング・コスト", "4 参入障壁"],
+        answer: 0,
+        explanation: "正解: 1 埋没コスト（サンク・コスト）。すでに投資して回収できず、他へ転用できない費用です。"
+      },
+      {
+        id: "q1-7", section: "q1", label: "問1 (7)",
+        prompt: "規模の経済が発揮されない場合や、差別化がなされていない場合は（　）が低くなり、新規参入の脅威が強くなる。",
+        options: ["1 撤退障壁", "2 参入障壁", "3 交渉力", "4 魅力度"],
+        answer: 1,
+        explanation: "正解: 2 参入障壁。新規企業が入りにくくなる壁が低いほど、新規参入の脅威が強まります。"
+      },
+      {
+        id: "q1-8", section: "q1", label: "問1 (8)",
+        prompt: "他社の製品に切り替える時にかかる手間暇や金銭的費用のことを（　）という。",
+        options: ["1 埋没コスト", "2 撤退障壁", "3 スイッチング・コスト", "4 参入障壁"],
+        answer: 2,
+        explanation: "正解: 3 スイッチング・コスト。高いほど顧客は他社製品に乗り換えにくくなります。"
+      },
+      {
+        id: "q1-9", section: "q1", label: "問1 (9)",
+        prompt: "自社の製品と物理的定義は異なるが、顧客層・顧客機能（機能的定義）が重複するものを（　）という。",
+        options: ["1 同質品", "2 新製品", "3 補完品", "4 代替品"],
+        answer: 3,
+        explanation: "正解: 4 代替品。例：映画館に対する動画配信サービス、新幹線に対する飛行機など。"
+      },
+      {
+        id: "q1-10", section: "q1", label: "問1 (10)",
+        prompt: "同じ業界内における競争上の地位により、取るべき戦略の定石が異なるという考え方を（　）という。",
+        options: ["1 資源ベース理論", "2 競争優位", "3 競争地位戦略", "4 基本戦略"],
+        answer: 2,
+        explanation: "正解: 3 競争地位戦略。リーダー、チャレンジャー、ニッチャー、フォロワーの4タイプに分けます。"
+      },
+      {
+        id: "q1-11", section: "q1", label: "問1 (11)",
+        prompt: "競争地位戦略を提唱したのは（　）である。",
+        options: ["1 ポーター", "2 コトラー", "3 バーニー", "4 テイラー"],
+        answer: 1,
+        explanation: "正解: 2 コトラー。ポーター＝ファイブ・フォース／基本戦略、コトラー＝競争地位戦略、バーニー＝VRIO／資源ベース理論。"
+      },
+      {
+        id: "q1-12", section: "q1", label: "問1 (12)",
+        prompt: "経営資源の量・質ともに優れた業界 No.1 の企業を（　）という。",
+        options: ["1 リーダー", "2 ニッチャー", "3 チャレンジャー", "4 フォロワー"],
+        answer: 0,
+        explanation: "正解: 1 リーダー。量・質ともにNo.1の企業です。"
+      },
+      {
+        id: "q1-13", section: "q1", label: "問1 (13)",
+        prompt: "経営資源の量は優れているが、質はリーダーに劣る業界 No.2 の企業を（　）という。",
+        options: ["1 リーダー", "2 ニッチャー", "3 フォロワー", "4 チャレンジャー"],
+        answer: 3,
+        explanation: "正解: 4 チャレンジャー。量は豊富だが質でリーダーに劣り、差別化で挑む企業です。"
+      },
+      {
+        id: "q1-14", section: "q1", label: "問1 (14)",
+        prompt: "経営資源の量は劣るが質は優れ、特定の市場で No.1 の企業を（　）という。",
+        options: ["1 チャレンジャー", "2 フォロワー", "3 ニッチャー", "4 リーダー"],
+        answer: 2,
+        explanation: "正解: 3 ニッチャー。特定市場に集中してトップをとる企業です。"
+      },
+      {
+        id: "q1-15", section: "q1", label: "問1 (15)",
+        prompt: "経営資源の量・質ともに劣る企業を（　）という。",
+        options: ["1 ニッチャー", "2 フォロワー", "3 リーダー", "4 チャレンジャー"],
+        answer: 1,
+        explanation: "正解: 2 フォロワー。リーダーを模倣して低リスクで追随する企業です。"
+      },
+      {
+        id: "q1-16", section: "q1", label: "問1 (16)",
+        prompt: "リーダーの戦略のうち、類似するニーズを発掘して市場全体の売上を拡大するものを（　）という。",
+        options: ["1 周辺需要拡大", "2 模倣", "3 同質化", "4 集中化"],
+        answer: 0,
+        explanation: "正解: 1 周辺需要拡大。市場全体が大きくなるとリーダーが最も恩恵を受けます。"
+      },
+      {
+        id: "q1-17", section: "q1", label: "問1 (17)",
+        prompt: "リーダーが、競争相手が生み出した新製品をまねて、その差別化を打ち消す戦略を（　）という。",
+        options: ["1 周辺需要拡大", "2 同質化", "3 差別化", "4 模倣"],
+        answer: 1,
+        explanation: "正解: 2 同質化。他社の新商品を素早くマネして差別化優位を消すのはリーダーの「同質化」です。"
+      },
+      {
+        id: "q1-18", section: "q1", label: "問1 (18)",
+        prompt: "リーダーの基本方針は（　）である。",
+        options: ["1 全方位化", "2 差別化", "3 集中化", "4 模倣"],
+        answer: 0,
+        explanation: "正解: 1 全方位化。リーダーは全方位化、チャレンジャーは差別化、ニッチャーは集中化、フォロワーは模倣です。"
+      },
+      {
+        id: "q1-19", section: "q1", label: "問1 (19)",
+        prompt: "チャレンジャーの基本方針は（　）である。",
+        options: ["1 模倣", "2 集中化", "3 全方位化", "4 差別化"],
+        answer: 3,
+        explanation: "正解: 4 差別化。リーダーと違う土俵・特徴で勝負します。"
+      },
+      {
+        id: "q1-20", section: "q1", label: "問1 (20)",
+        prompt: "ニッチャーの基本方針は（　）である。",
+        options: ["1 差別化", "2 模倣", "3 集中化", "4 全方位化"],
+        answer: 2,
+        explanation: "正解: 3 集中化。限られた経営資源を特定市場に集中します。"
+      },
+      {
+        id: "q1-21", section: "q1", label: "問1 (21)",
+        prompt: "フォロワーの基本方針は、失敗のリスクを取らずにリーダー企業をまねる（　）である。",
+        options: ["1 差別化", "2 同質化", "3 模倣", "4 集中化"],
+        answer: 2,
+        explanation: "正解: 3 模倣。開発費や失敗リスクを抑えて上位企業を真似ます。"
+      },
+      {
+        id: "q1-22", section: "q1", label: "問1 (22)",
+        prompt: "他社にまねできない独自の経営資源が競争優位の源泉となるとする戦略論を（　）という。",
+        options: ["1 SWOT分析", "2 資源ベース理論", "3 ファイブ・フォース分析", "4 競争地位戦略"],
+        answer: 1,
+        explanation: "正解: 2 資源ベース理論（RBV）。企業内部の資源に注目する理論です。"
+      },
+      {
+        id: "q1-23", section: "q1", label: "問1 (23)",
+        prompt: "資源ベース理論の代表的な研究者は（　）である。",
+        options: ["1 バーニー", "2 ポーター", "3 コトラー", "4 メイヨー"],
+        answer: 0,
+        explanation: "正解: 1 バーニー。VRIOフレームワークを提唱しました。"
+      },
+      {
+        id: "q1-24", section: "q1", label: "問1 (24)",
+        prompt: "経営資源とは、経営活動に必要な資源や能力（　）の総体のことである。",
+        options: ["1 スイッチング・コスト", "2 シェア", "3 ポジション", "4 ケイパビリティ"],
+        answer: 3,
+        explanation: "正解: 4 ケイパビリティ（組織的能力）。"
+      },
+      {
+        id: "q1-25", section: "q1", label: "問1 (25)",
+        prompt: "VRIOの「R」が表す語は（　）である。",
+        options: ["1 経済価値", "2 組織", "3 模倣困難性", "4 希少性"],
+        answer: 3,
+        explanation: "正解: 4 希少性（Rarity）。V=経済価値、R=希少性、I=模倣困難性、O=組織。"
+      },
+      {
+        id: "q1-26", section: "q1", label: "問1 (26)",
+        prompt: "VRIOの「I」が表す語は（　）である。",
+        options: ["1 組織", "2 経済価値", "3 模倣困難性", "4 希少性"],
+        answer: 2,
+        explanation: "正解: 3 模倣困難性（Imitability）。他社がマネしにくいかどうかを表します。"
+      },
+
+      // 問2 (1)-(11) ○×
+      {
+        id: "q2-1", section: "q2", label: "問2 (1) [○×]",
+        prompt: "ファイブ・フォース分析では、5つの競争要因が強いほど、業界の利益率は高くなる。",
+        options: ["○ (正しい)", "× (誤り)"],
+        answer: 1,
+        explanation: "正解: ×。5つの競争要因が強いほど競争が激しくなるため、業界の利益率は「低く」なります。"
+      },
+      {
+        id: "q2-2", section: "q2", label: "問2 (2) [○×]",
+        prompt: "規模の経済が発揮されない場合、参入障壁は低くなり、新規参入の脅威は強くなる。",
+        options: ["○ (正しい)", "× (誤り)"],
+        answer: 0,
+        explanation: "正解: ○。その通りです。"
+      },
+      {
+        id: "q2-3", section: "q2", label: "問2 (3) [○×]",
+        prompt: "埋没コストは、撤退障壁の一つである。",
+        options: ["○ (正しい)", "× (誤り)"],
+        answer: 0,
+        explanation: "正解: ○。転用できない資産への投資は撤退をためらわせる原因になります。"
+      },
+      {
+        id: "q2-4", section: "q2", label: "問2 (4) [○×]",
+        prompt: "スイッチング・コストが高いほど、顧客は他社の製品に切り替えやすくなる。",
+        options: ["○ (正しい)", "× (誤り)"],
+        answer: 1,
+        explanation: "正解: ×。コストが高いほど手間や費用がかかるため、切り替え「にくく」なります。"
+      },
+      {
+        id: "q2-5", section: "q2", label: "問2 (5) [○×]",
+        prompt: "ニッチャーは、経営資源の量は劣るが質は優れ、特定の市場で No.1 の企業である。",
+        options: ["○ (正しい)", "× (誤り)"],
+        answer: 0,
+        explanation: "正解: ○。その通りです。"
+      },
+      {
+        id: "q2-6", section: "q2", label: "問2 (6) [○×]",
+        prompt: "チャレンジャーは、経営資源の量・質ともにリーダーに劣る企業である。",
+        options: ["○ (正しい)", "× (誤り)"],
+        answer: 1,
+        explanation: "正解: ×。量・質ともに劣るのは「フォロワー」。チャレンジャーは量は優れているが質がリーダーに劣る企業です。"
+      },
+      {
+        id: "q2-7", section: "q2", label: "問2 (7) [○×]",
+        prompt: "リーダーは、競合企業の値下げに、すぐ値下げで対抗するのが定石である。",
+        options: ["○ (正しい)", "× (誤り)"],
+        answer: 1,
+        explanation: "正解: ×。値下げで対抗すると自社の利益が大きく減るため、「非価格対応」が定石です。"
+      },
+      {
+        id: "q2-8", section: "q2", label: "問2 (8) [○×]",
+        prompt: "同質化は、フォロワーの基本方針である。",
+        options: ["○ (正しい)", "× (誤り)"],
+        answer: 1,
+        explanation: "正解: ×。同質化は「リーダー」の戦略です。フォロワーの基本方針は「模倣」です。"
+      },
+      {
+        id: "q2-9", section: "q2", label: "問2 (9) [○×]",
+        prompt: "SWOT分析の「強み」と「弱み」は、外部環境の要因である。",
+        options: ["○ (正しい)", "× (誤り)"],
+        answer: 1,
+        explanation: "正解: ×。強み（S）と弱み（W）は「内部環境」の要因です。"
+      },
+      {
+        id: "q2-10", section: "q2", label: "問2 (10) [○×]",
+        prompt: "SWOT分析の「機会」と「脅威」は、外部環境の要因である。",
+        options: ["○ (正しい)", "× (誤り)"],
+        answer: 0,
+        explanation: "正解: ○。機会（O）と脅威（T）は「外部環境」の要因です。"
+      },
+      {
+        id: "q2-11", section: "q2", label: "問2 (11) [○×]",
+        prompt: "VRIO分析で、経済価値・希少性・模倣困難性があり、組織も整っていれば、持続的な競争優位につながる。",
+        options: ["○ (正しい)", "× (誤り)"],
+        answer: 0,
+        explanation: "正解: ○。V・R・I・OのすべてがYesなら「持続的な競争優位」です。"
+      },
+
+      // 問3 (1)-(8) 事例
+      {
+        id: "q3-1", section: "q3", label: "問3 (1)",
+        prompt: "大手スーパーが大量に仕入れる代わりに、食品メーカーに値下げを求めた。ファイブ・フォースのどの要因が強まった例か。",
+        options: ["1 新規参入の脅威", "2 買い手の交渉力", "3 代替品の脅威", "4 供給業者の交渉力"],
+        answer: 1,
+        explanation: "正解: 2 買い手の交渉力。大量仕入れを行う大手スーパー（買い手）の力が強くなった例です。"
+      },
+      {
+        id: "q3-2", section: "q3", label: "問3 (2)",
+        prompt: "部品をつくれるメーカーが1社しかなく、仕入価格の値上げを求められた。ファイブ・フォースのどの要因が強まった例か。",
+        options: ["1 代替品の脅威", "2 業界内の競争", "3 買い手の交渉力", "4 供給業者の交渉力"],
+        answer: 3,
+        explanation: "正解: 4 供給業者の交渉力。部品メーカー（売り手・供給業者）が1社しかないため交渉力が非常に強くなります。"
+      },
+      {
+        id: "q3-3", section: "q3", label: "問3 (3)",
+        prompt: "動画配信サービスが普及し、映画館に来る客が減った。ファイブ・フォースのどの要因が強まった例か。",
+        options: ["1 代替品の脅威", "2 新規参入の脅威", "3 業界内の競争", "4 買い手の交渉力"],
+        answer: 0,
+        explanation: "正解: 1 代替品の脅威。映画館とは形が違うが「映画を楽しむ」機能を果たす代替品です。"
+      },
+      {
+        id: "q3-4", section: "q3", label: "問3 (4)",
+        prompt: "これまでカフェを経営していなかった大手コンビニが、店内でいれたてのコーヒーを安く売り始め、カフェの客が減った。ファイブ・フォースのどの要因が強まった例か。",
+        options: ["1 供給業者の交渉力", "2 撤退障壁", "3 新規参入の脅威", "4 買い手の交渉力"],
+        answer: 2,
+        explanation: "正解: 3 新規参入の脅威。異業種（コンビニ）からの新たな参入によりカフェ業界の競争が激化した例です。"
+      },
+      {
+        id: "q3-5", section: "q3", label: "問3 (5)",
+        prompt: "業界1位のビール会社が、2位の会社が発売して人気になった新商品とよく似た商品を、すぐに発売した。業界1位の会社がとった戦略はどれか。",
+        options: ["1 集中化", "2 差別化", "3 同質化", "4 模倣"],
+        answer: 2,
+        explanation: "正解: 3 同質化。業界1位（リーダー）が他社の差別化を打ち消すために似た商品を出すのは「同質化」です。"
+      },
+      {
+        id: "q3-6", section: "q3", label: "問3 (6)",
+        prompt: "高級な機械式腕時計だけに経営資源を集中し、その市場でトップになっている会社は、競争地位では何にあたるか。",
+        options: ["1 ニッチャー", "2 リーダー", "3 チャレンジャー", "4 フォロワー"],
+        answer: 0,
+        explanation: "正解: 1 ニッチャー。特定市場に集中してトップをとっているためニッチャーです。"
+      },
+      {
+        id: "q3-7", section: "q3", label: "問3 (7)",
+        prompt: "上位企業の売れ筋商品をまね、開発費をおさえて低価格で販売している中小企業は、競争地位では何にあたるか。",
+        options: ["1 リーダー", "2 ニッチャー", "3 チャレンジャー", "4 フォロワー"],
+        answer: 3,
+        explanation: "正解: 4 フォロワー。上位企業を模倣し低価格で販売して追随する企業です。"
+      },
+      {
+        id: "q3-8", section: "q3", label: "問3 (8)",
+        prompt: "1987年、業界2位のアサヒは辛口の「スーパードライ」を発売した。アサヒがとった戦略はどれか。",
+        options: ["1 周辺需要拡大", "2 差別化", "3 模倣", "4 同質化"],
+        answer: 1,
+        explanation: "正解: 2 差別化。業界2位（チャレンジャー）が新しい味（辛口）で差別化した代表例です。"
+      },
+
+      // 問4 (1)-(6) VRIO・説明問題
+      {
+        id: "q4-1", section: "q4", label: "問4 (1)",
+        prompt: "ある企業の経営資源は、経済価値：Yes、希少性：Yes、模倣困難性：No、組織：Yes であった。この経営資源は、競争上どのような意味をもつか。",
+        options: ["1 一時的な競争優位", "2 持続的な競争優位", "3 競争劣位", "4 競争均衡"],
+        answer: 0,
+        explanation: "正解: 1 一時的な競争優位。V=Yes, R=Yes でも I=No（マネしやすい）だと、やがて追いつかれるため「一時的な競争優位」になります。"
+      },
+      {
+        id: "q4-2", section: "q4", label: "問4 (2)",
+        prompt: "ある企業の経営資源は、経済価値：Yes、希少性：No であった。この経営資源は、競争上どのような意味をもつか。",
+        options: ["1 持続的な競争優位", "2 競争均衡", "3 一時的な競争優位", "4 競争劣位"],
+        answer: 1,
+        explanation: "正解: 2 競争均衡。V=Yes だが R=No（他社も持っている）なら「競争均衡」です。"
+      },
+      {
+        id: "q4-3", section: "q4", label: "問4 (3)",
+        prompt: "ある企業の経営資源は、経済価値：No であった。この経営資源は、競争上どのような意味をもつか。",
+        options: ["1 競争均衡", "2 持続的な競争優位", "3 競争劣位", "4 一時的な競争優位"],
+        answer: 2,
+        explanation: "正解: 3 競争劣位。そもそも経済価値（V）がなければ「競争劣位」になります。"
+      },
+      {
+        id: "q4-4", section: "q4", label: "問4 (4)",
+        prompt: "ある企業の経営資源は、経済価値・希少性・模倣困難性・組織のすべてが Yes であった。この経営資源は、競争上どのような意味をもつか。",
+        options: ["1 競争均衡", "2 競争劣位", "3 一時的な競争優位", "4 持続的な競争優位"],
+        answer: 3,
+        explanation: "正解: 4 持続的な競争優位。VRIOすべてがYesなら「持続的な競争優位」となります。"
+      },
+      {
+        id: "q4-5", section: "q4", label: "問4 (5)",
+        prompt: "リーダーの基本方針と、そのもとでとられる戦略の組み合わせとして正しいものはどれか。",
+        options: ["1 集中化 ― 周辺需要拡大", "2 差別化 ― 同質化", "3 全方位化 ― 周辺需要拡大", "4 模倣 ― 非価格対応"],
+        answer: 2,
+        explanation: "正解: 3 全方位化 ― 周辺需要拡大。リーダーの基本方針は「全方位化」で、戦略には周辺需要拡大・同質化・非価格対応などがあります。"
+      },
+      {
+        id: "q4-6", section: "q4", label: "問4 (6)",
+        prompt: "アサヒの「スーパードライ」とキリンの対応を、「差別化」「同質化」を使って正しく説明しているのはどれか。",
+        options: [
+          "1 アサヒはキリンの商品を模倣し、低価格で販売して首位になった。",
+          "2 アサヒは辛口という新しい味で差別化し、リーダーのキリンは同質化で対抗したが、うまくいかずアサヒが首位になった。",
+          "3 キリンは新しい味で差別化し、アサヒは同質化で対抗して首位になった。",
+          "4 アサヒもキリンも同質化を行い、シェアは変わらなかった。"
+        ],
+        answer: 1,
+        explanation: "正解: 2。チャレンジャーのアサヒが辛口ビールで「差別化」、リーダーのキリンが「同質化」で対抗しましたが結果的にアサヒが首位に立ちました。"
+      }
+    ];
+
+    const STORAGE_KEY = "keiei_senryaku_quiz_v1";
+    let state = {
+      answers: {}, // { [questionId]: selectedOptionIndex }
+      filter: "all",
+      mode: "card", // "card" | "list"
+      shuffled: false,
+      order: QUESTIONS.map(q => q.id),
+      currentIndex: 0
+    };
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object" && parsed.answers) {
+          state.answers = parsed.answers;
+        }
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ answers: state.answers }));
+      } catch (e) {}
+    }
+
+    function getFilteredQuestions() {
+      const byId = Object.fromEntries(QUESTIONS.map(q => [q.id, q]));
+      const ordered = state.order.map(id => byId[id]).filter(Boolean);
+      if (state.filter === "all") return ordered;
+      if (state.filter === "wrong") {
+        return ordered.filter(q => state.answers[q.id] !== undefined && state.answers[q.id] !== q.answer);
+      }
+      return ordered.filter(q => q.section === state.filter);
+    }
+
+    function getStats() {
+      let answered = 0, correct = 0, wrong = 0;
+      for (const q of QUESTIONS) {
+        if (state.answers[q.id] !== undefined) {
+          answered++;
+          if (state.answers[q.id] === q.answer) correct++;
+          else wrong++;
+        }
+      }
+      const accuracy = answered ? Math.round((correct / answered) * 100) : 0;
+      return { answered, correct, wrong, accuracy, total: QUESTIONS.length };
+    }
+
+    function updateHeader() {
+      const s = getStats();
+      document.getElementById("statAnswered").textContent = s.answered;
+      document.getElementById("statTotal").textContent = s.total;
+      document.getElementById("statCorrect").textContent = s.correct;
+      document.getElementById("statAccuracy").textContent = s.accuracy + "%";
+      document.getElementById("statWrong").textContent = s.wrong;
+      document.getElementById("wrongTabCount").textContent = s.wrong;
+      document.getElementById("progressBar").style.width = ((s.answered / s.total) * 100) + "%";
+
+      document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === state.filter);
+      });
+
+      document.getElementById("shuffleBtn").textContent = "Shuffle: " + (state.shuffled ? "ON" : "OFF");
+      const modeCardBtn = document.getElementById("modeCardBtn");
+      const modeListBtn = document.getElementById("modeListBtn");
+      if (state.mode === "card") {
+        modeCardBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md bg-indigo-600 text-white";
+        modeListBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md text-slate-600 hover:text-slate-900";
+      } else {
+        modeListBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md bg-indigo-600 text-white";
+        modeCardBtn.className = "px-3 py-1.5 text-xs sm:text-sm font-medium rounded-md text-slate-600 hover:text-slate-900";
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function renderCardView() {
+      const list = getFilteredQuestions();
+      const questionCard = document.getElementById("questionCard");
+      const summaryCard = document.getElementById("summaryCard");
+      const emptyState = document.getElementById("emptyState");
+
+      summaryCard.classList.add("hidden");
+
+      if (list.length === 0) {
+        questionCard.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+      questionCard.classList.remove("hidden");
+
+      if (state.currentIndex >= list.length) state.currentIndex = list.length - 1;
+      if (state.currentIndex < 0) state.currentIndex = 0;
+
+      const q = list[state.currentIndex];
+      const selected = state.answers[q.id];
+      const isAnswered = selected !== undefined;
+
+      document.getElementById("cardBadge").textContent = q.label;
+      document.getElementById("cardCounter").textContent = `${state.currentIndex + 1} / ${list.length}`;
+      document.getElementById("cardPrompt").textContent = q.prompt;
+
+      const optionsEl = document.getElementById("cardOptions");
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        let cls = "option-btn w-full text-left px-4 py-3 rounded-xl border text-sm sm:text-base font-medium flex items-center justify-between gap-3 ";
+        let badgeHtml = "";
+
+        if (!isAnswered) {
+          cls += "border-slate-200 bg-white text-slate-800";
+        } else if (idx === q.answer) {
+          cls += "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+          badgeHtml = '<span class="text-emerald-700 text-xs font-bold shrink-0">✓ 正解</span>';
+        } else if (idx === selected && idx !== q.answer) {
+          cls += "border-rose-400 bg-rose-50 text-rose-900";
+          badgeHtml = '<span class="text-rose-700 text-xs font-bold shrink-0">✗ 不正解</span>';
+        } else {
+          cls += "border-slate-200 bg-slate-50 text-slate-400";
+        }
+
+        btn.className = cls;
+        btn.innerHTML = `<span>${escapeHtml(opt)}</span>${badgeHtml}`;
+        btn.addEventListener("click", () => selectAnswer(q.id, idx));
+        optionsEl.appendChild(btn);
+      });
+
+      const fb = document.getElementById("cardFeedback");
+      if (isAnswered) {
+        const ok = selected === q.answer;
+        fb.className = "mt-5 rounded-xl p-4 border text-sm leading-relaxed " + (ok
+          ? "bg-emerald-50 border-emerald-200 text-emerald-900"
+          : "bg-rose-50 border-rose-200 text-rose-900");
+        fb.innerHTML = `<div class="font-bold mb-1">${ok ? "⭕ 正解! (Correct)" : "❌ 不正解 (Wrong)"}</div><div>${escapeHtml(q.explanation)}</div>`;
+      } else {
+        fb.className = "hidden";
+        fb.innerHTML = "";
+      }
+
+      document.getElementById("prevBtn").disabled = state.currentIndex === 0;
+      const isLast = state.currentIndex === list.length - 1;
+      document.getElementById("nextBtn").classList.toggle("hidden", isLast);
+      document.getElementById("finishBtn").classList.toggle("hidden", !isLast);
+    }
+
+    function renderListView() {
+      const list = getFilteredQuestions();
+      const container = document.getElementById("listView");
+      container.innerHTML = "";
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-8 text-center shadow-sm">
+            <div class="text-3xl mb-2">✅</div>
+            <h3 class="text-lg font-bold text-slate-900">No wrong answers yet!</h3>
+            <p class="text-sm text-slate-600 mt-1">Sabai answered questions thik chhan.</p>
+          </div>`;
+        return;
+      }
+
+      list.forEach(q => {
+        const selected = state.answers[q.id];
+        const isAnswered = selected !== undefined;
+
+        const card = document.createElement("div");
+        card.className = "bg-white border border-slate-200 rounded-2xl p-5 shadow-sm";
+
+        const optsHtml = q.options.map((opt, idx) => {
+          let cls = "option-btn w-full text-left px-3.5 py-2.5 rounded-lg border text-sm flex items-center justify-between gap-2 ";
+          let mark = "";
+          if (!isAnswered) {
+            cls += "border-slate-200 bg-white text-slate-800";
+          } else if (idx === q.answer) {
+            cls += "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold";
+            mark = '<span class="text-emerald-700 text-xs font-bold shrink-0">✓</span>';
+          } else if (idx === selected) {
+            cls += "border-rose-400 bg-rose-50 text-rose-900";
+            mark = '<span class="text-rose-700 text-xs font-bold shrink-0">✗</span>';
+          } else {
+            cls += "border-slate-200 bg-slate-50 text-slate-400";
+          }
+          return `<button type="button" data-qid="${q.id}" data-idx="${idx}" class="${cls}"><span>${escapeHtml(opt)}</span>${mark}</button>`;
+        }).join("");
+
+        const fbHtml = isAnswered
+          ? `<div class="mt-3 rounded-lg p-3 border text-xs sm:text-sm ${selected === q.answer ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">${escapeHtml(q.explanation)}</div>`
+          : "";
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHtml(q.label)}</span>
+          </div>
+          <p class="text-sm sm:text-base font-semibold text-slate-900 leading-relaxed mb-3">${escapeHtml(q.prompt)}</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">${optsHtml}</div>
+          ${fbHtml}
+        `;
+
+        card.querySelectorAll("button[data-qid]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            selectAnswer(btn.dataset.qid, Number(btn.dataset.idx));
+          });
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    function render() {
+      updateHeader();
+      if (state.mode === "card") {
+        document.getElementById("cardView").classList.remove("hidden");
+        document.getElementById("listView").classList.add("hidden");
+        renderCardView();
+      } else {
+        document.getElementById("cardView").classList.add("hidden");
+        document.getElementById("listView").classList.remove("hidden");
+        renderListView();
+      }
+    }
+
+    function selectAnswer(qid, idx) {
+      state.answers[qid] = idx;
+      saveState();
+      render();
+    }
+
+    function showSummary() {
+      const s = getStats();
+      document.getElementById("questionCard").classList.add("hidden");
+      document.getElementById("emptyState").classList.add("hidden");
+      const sc = document.getElementById("summaryCard");
+      sc.classList.remove("hidden");
+
+      document.getElementById("sumScore").textContent = s.accuracy + "%";
+      document.getElementById("sumCorrect").textContent = s.correct;
+      document.getElementById("sumWrong").textContent = s.wrong;
+
+      const emoji = s.accuracy >= 90 ? "🏆" : s.accuracy >= 70 ? "🎉" : "💪";
+      document.getElementById("summaryEmoji").textContent = emoji;
+      document.getElementById("summarySubtitle").textContent =
+        `Total ${s.total} ma ${s.answered} answer garnubhayo (${s.correct} correct, ${s.wrong} wrong).`;
+      document.getElementById("retryWrongBtn").disabled = s.wrong === 0;
+      document.getElementById("retryWrongBtn").classList.toggle("opacity-40", s.wrong === 0);
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Event bindings
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.filter = btn.dataset.filter;
+        state.currentIndex = 0;
+        render();
+      });
+    });
+
+    document.getElementById("modeCardBtn").addEventListener("click", () => {
+      state.mode = "card";
+      render();
+    });
+
+    document.getElementById("modeListBtn").addEventListener("click", () => {
+      state.mode = "list";
+      render();
+    });
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      state.shuffled = !state.shuffled;
+      state.order = state.shuffled ? shuffleArray(QUESTIONS.map(q => q.id)) : QUESTIONS.map(q => q.id);
+      state.currentIndex = 0;
+      render();
+    });
+
+    document.getElementById("prevBtn").addEventListener("click", () => {
+      state.currentIndex = Math.max(0, state.currentIndex - 1);
+      renderCardView();
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", () => {
+      const list = getFilteredQuestions();
+      state.currentIndex = Math.min(list.length - 1, state.currentIndex + 1);
+      renderCardView();
+    });
+
+    document.getElementById("finishBtn").addEventListener("click", showSummary);
+
+    document.getElementById("backToQuizBtn").addEventListener("click", () => {
+      renderCardView();
+    });
+
+    document.getElementById("retryWrongBtn").addEventListener("click", () => {
+      if (getStats().wrong > 0) {
+        state.filter = "wrong";
+        state.currentIndex = 0;
+        render();
+      }
+    });
+
+    // Reset modal
+    const resetModal = document.getElementById("resetModal");
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      resetModal.classList.remove("hidden");
+    });
+    document.getElementById("cancelResetBtn").addEventListener("click", () => {
+      resetModal.classList.add("hidden");
+    });
+    document.getElementById("confirmResetBtn").addEventListener("click", () => {
+      state.answers = {};
+      state.currentIndex = 0;
+      saveState();
+      resetModal.classList.add("hidden");
+      render();
+    });
+
+    // Keyboard shortcuts in card mode
+    document.addEventListener("keydown", (e) => {
+      if (state.mode !== "card" || !resetModal.classList.contains("hidden")) return;
+      const list = getFilteredQuestions();
+      if (!list.length) return;
+      const q = list[state.currentIndex];
+      if (!q) return;
+
+      if (["1", "2", "3", "4"].includes(e.key)) {
+        const idx = Number(e.key) - 1;
+        if (idx < q.options.length) selectAnswer(q.id, idx);
+      } else if (e.key === "Enter" || e.key === "ArrowRight") {
+        if (state.currentIndex < list.length - 1) {
+          state.currentIndex++;
+          renderCardView();
+        } else if (e.key === "Enter") {
+          showSummary();
+        }
+      } else if (e.key === "ArrowLeft") {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          renderCardView();
+        }
+      }
+    });
+
+    render();
+
+    // PWA: register the offline service worker (served over HTTPS).
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch((err) => {
+          console.warn("Service worker registration failed:", err);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
